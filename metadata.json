@@ -1,0 +1,6 @@
+{
+  "name": "Aiva Dental — Эл аралык стоматологиялык клиника",
+  "description": "Кооз жылмаюу — дени сак тиштер. Заманбап стоматология, имплантация, ортодонтия, тиш дарылоо жана онлайн жазылуу.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

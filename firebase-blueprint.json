@@ -1,0 +1,478 @@
+{
+  "entities": {
+    "LocalizedText": {
+      "title": "LocalizedText",
+      "description": "Trilingual text object supporting Kyrgyz, Russian, and English.",
+      "type": "object",
+      "properties": {
+        "kg": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Kyrgyz text"
+        },
+        "ru": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Russian text"
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "English text"
+        }
+      },
+      "required": ["kg", "ru", "en"]
+    },
+    "ClinicInfo": {
+      "title": "ClinicInfo",
+      "description": "Editable clinic profile, contact details, statistics, and social links.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "tagline": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "heroSubtitle": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "aboutText": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "mission": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "values": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "address": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "workingHours": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32
+        },
+        "whatsapp": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20,
+          "pattern": "^[0-9]{7,20}$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "telegramUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "yearsExperience": {
+          "type": "number"
+        },
+        "patientsServed": {
+          "type": "number"
+        },
+        "specialistsCount": {
+          "type": "number"
+        },
+        "satisfactionRate": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "tagline",
+        "heroSubtitle",
+        "aboutText",
+        "mission",
+        "values",
+        "address",
+        "workingHours",
+        "phone",
+        "whatsapp",
+        "email",
+        "lat",
+        "lng",
+        "yearsExperience",
+        "patientsServed",
+        "specialistsCount",
+        "satisfactionRate",
+        "updatedAt"
+      ]
+    },
+    "DentalService": {
+      "title": "DentalService",
+      "description": "Dental service catalog item with trilingual copy and KGS pricing.",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["diagnostics", "hygiene", "therapy", "implantology", "orthodontics", "pediatric", "aesthetics"]
+        },
+        "iconKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "shortDesc": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "fullDesc": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "priceKgs": {
+          "type": "number"
+        },
+        "pricePrefix": {
+          "type": "boolean"
+        },
+        "durationMinutes": {
+          "type": "number"
+        },
+        "warranty": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "order",
+        "category",
+        "iconKey",
+        "title",
+        "shortDesc",
+        "fullDesc",
+        "priceKgs",
+        "pricePrefix",
+        "durationMinutes",
+        "warranty",
+        "isFeatured",
+        "updatedAt"
+      ]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "Dental clinic specialist profile.",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "number"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "specialty": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "experienceYears": {
+          "type": "number"
+        },
+        "bio": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "education": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "photoUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "order",
+        "fullName",
+        "specialty",
+        "experienceYears",
+        "bio",
+        "education",
+        "photoUrl",
+        "updatedAt"
+      ]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient online appointment booking record (contains PII; readable only by admins).",
+      "type": "object",
+      "properties": {
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 32,
+          "pattern": "^\\+?[0-9\\s\\-\\(\\)]{7,32}$"
+        },
+        "serviceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "serviceTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "appointmentDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "appointmentTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "language": {
+          "type": "string",
+          "enum": ["kg", "ru", "en"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientName",
+        "phone",
+        "serviceId",
+        "serviceTitle",
+        "appointmentDate",
+        "appointmentTime",
+        "notes",
+        "language",
+        "status",
+        "createdAt"
+      ]
+    },
+    "PatientReview": {
+      "title": "PatientReview",
+      "description": "Patient testimonial with rating and moderation status.",
+      "type": "object",
+      "properties": {
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "treatmentLabel": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "comment": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "hidden"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientName",
+        "treatmentLabel",
+        "rating",
+        "comment",
+        "status",
+        "createdAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Clinic photo gallery item categorized by interior, doctors, equipment, or before_after.",
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "number"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["interior", "doctors", "equipment", "before_after"]
+        },
+        "title": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "caption": {
+          "type": "object",
+          "$ref": "#/entities/LocalizedText"
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "patientConsent": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "order",
+        "category",
+        "title",
+        "caption",
+        "imageUrl",
+        "patientConsent",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized clinic administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/clinic_info/{docId}": {
+      "schema": {
+        "$ref": "#/entities/ClinicInfo"
+      },
+      "description": "Global clinic metadata, contact details, and statistics."
+    },
+    "/services/{serviceId}": {
+      "schema": {
+        "$ref": "#/entities/DentalService"
+      },
+      "description": "Catalog of dental services and KGS pricing."
+    },
+    "/doctors/{doctorId}": {
+      "schema": {
+        "$ref": "#/entities/Doctor"
+      },
+      "description": "Clinic doctors and specialists."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": {
+        "$ref": "#/entities/Appointment"
+      },
+      "description": "Online patient appointment bookings (write-only for public, full management for admins)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": {
+        "$ref": "#/entities/PatientReview"
+      },
+      "description": "Patient reviews and ratings."
+    },
+    "/gallery/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/GalleryItem"
+      },
+      "description": "Clinic photo gallery items."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Admin role mapping documents."
+    }
+  }
+}
